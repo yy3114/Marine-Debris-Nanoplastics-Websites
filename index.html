@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北大西洋的奈米塑膠濃度</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自訂字體 */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* 淺灰色背景 */
+            color: #334155; /* 深灰色文字 */
+        }
+        .container {
+            max-width: 960px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* 圓角 */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* 陰影 */
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px); /* 懸停效果 */
+        }
+        .section-title {
+            color: #1e3a8a; /* 深藍色標題 */
+        }
+        .highlight-text {
+            color: #ef4444; /* 紅色強調文字 */
+            font-weight: bold;
+        }
+        .interactive-box {
+            background-color: #e0f2fe; /* 淺藍色背景 */
+            border: 1px solid #90cdf4;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .interactive-box:hover {
+            background-color: #bfdbfe; /* 懸停時顏色變深 */
+        }
+        .image-placeholder {
+            width: 100%;
+            height: 250px; /* 固定高度，可調整 */
+            background-color: #cbd5e1; /* 灰色背景 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-weight: bold;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            overflow: hidden; /* 確保內容不會溢出 */
+        }
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* 圖片適應容器，不裁剪 */
+        }
+        .action-button {
+            display: inline-block;
+            background-color: #2563eb; /* 藍色按鈕背景 */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-top: 1rem;
+        }
+        .action-button:hover {
+            background-color: #1d4ed8; /* 懸停時顏色變深 */
+        }
+        .image-toggle-container {
+            display: block;
+            margin: 1rem auto;
+            max-width: 100%;
+            text-align: center;
+        }
+        .image-toggle-button {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+            margin-bottom: 1rem; /* 確保按鈕和圖片之間有間距 */
+        }
+        .image-toggle-button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="container mx-auto p-6 bg-white rounded-3xl shadow-lg my-8">
+        <header class="text-center mb-8">
+            <h1 class="text-5xl font-extrabold text-blue-800 mb-4">
+                北大西洋的<br>奈米塑膠濃度
+            </h1>
+            <p class="text-xl text-gray-600">一項關於海洋塑膠污染的開創性研究</p>
+        </header>
+
+        <section class="mb-10 card p-8">
+            <h2 class="text-3xl font-bold section-title mb-4">引言</h2>
+            <p class="text-lg leading-relaxed">
+                長久以來，科學界一直困惑於一個令人費解的現象：大量塑膠垃圾進入海洋，但在海面上能看見的塑膠數量卻遠低於預期。如今，荷蘭皇家海洋研究所(NIOZ)與烏特勒支大學(UU)的最新研究，首次系統性地量化了北大西洋中奈米塑膠(Nanoplastics)的濃度和分佈，揭露了這個「消失塑膠」的謎團，研究顯示這些塑膠並未消失，而是以我們肉眼無法看見的奈米尺度存在於海洋之中，且為構成了海洋塑膠污染的主要原因，研究成果發表於<span class="highlight-text">《Nature》</span>期刊。這項研究於2020年11月進行，研究團隊搭乘RV Pelagia研究船，沿著一條穿越北大西洋的橫斷面航行，從亞熱帶環流區一路延伸到北歐大陸棚，在12個水文站點進行深度採樣，研究分析應用熱脫附質子轉移反應質譜儀(Thermal-Desorption Proton-Transfer-Reaction Mass Spectrometry, TD-PTR-MS)，辨識聚合物骨架並精確量化海水中的奈米塑膠顆粒，為確保研究的準確性，所有樣本都經過1.0 μm的PTFE針筒過濾器過濾，以將奈米塑膠與微塑膠分離，且儀器在200°C至360°C的溫度範圍內進行加熱分析，排除了揮發性化合物和樣品基質的干擾。
+            </p>
+        </section>
+
+        <section class="mb-10 card p-8">
+            <h2 class="text-3xl font-bold section-title mb-4">主要發現</h2>
+            <ul class="list-disc list-inside text-lg leading-relaxed space-y-3">
+                <li>
+                    研究估計，在溫帶至亞熱帶北大西洋的混合層中，奈米塑膠的總質量約為
+                    <span class="highlight-text">2700 萬噸</span>。
+                </li>
+                <li>
+                    這個數量遠超過先前對整個大西洋甚至全球海洋中大型塑膠和微塑膠的估計，表明奈米塑膠構成了海洋塑膠污染的
+                    <span class="highlight-text">主要部分</span>。
+                </li>
+                <li>
+                    在整個水柱中都發現了聚對苯二甲酸乙二酯（PET）、聚苯乙烯（PS）和聚氯乙烯（PVC）奈米塑膠。
+                </li>
+                <!-- 新增的按鈕和內容將放在這裡 -->
+                <li class="list-none mt-6"> <!-- 使用list-none移除列表點，並增加上邊距 -->
+                    <div id="plastic-uses-toggle" class="interactive-box">
+                        點擊這裡顯示常見<br>塑膠的用途！
+                    </div>
+                    <div id="plastic-uses-info" class="mt-4 p-4 bg-yellow-50 rounded-xl border border-yellow-300 hidden">
+                        <h3 class="text-2xl font-semibold text-yellow-700 mb-3">常見塑膠的用途</h3>
+                        <h4 class="text-xl font-semibold text-yellow-600 mb-2">聚對苯二甲酸乙二酯 (PET)</h4>
+                        <ul class="list-disc list-inside text-lg leading-relaxed space-y-1 mb-3">
+                            <li>飲料瓶和食品容器：礦泉水瓶、碳酸飲料瓶、食用油瓶。</li>
+                            <li>纖維 (聚酯纖維)：服裝、地毯、填充物。</li>
+                            <li>包裝材料：薄膜、片材。</li>
+                        </ul>
+
+                        <h4 class="text-xl font-semibold text-yellow-600 mb-2">聚苯乙烯 (PS)</h4>
+                        <ul class="list-disc list-inside text-lg leading-relaxed space-y-1 mb-3">
+                            <li>發泡聚苯乙烯 (EPS/保麗龍)：電器包裝、一次性餐具、建築隔熱。</li>
+                            <li>通用聚苯乙烯 (GPPS)：透明杯子、CD 盒、玩具。</li>
+                            <li>高抗衝擊聚苯乙烯 (HIPS)：家電外殼、酸奶杯。</li>
+                        </ul>
+
+                        <h4 class="text-xl font-semibold text-yellow-600 mb-2">聚氯乙烯 (PVC)</h4>
+                        <ul class="list-disc list-inside text-lg leading-relaxed space-y-1">
+                            <li>建築材料：管道、門窗型材、地板、電線電纜絕緣層。</li>
+                            <li>醫療用品：輸液袋、導管。</li>
+                            <li>包裝材料：收縮膜、保鮮膜。</li>
+                            <li>消費品：玩具、鞋底、人造革。</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="mb-10 card p-8">
+            <h2 class="text-3xl font-bold section-title mb-4">濃度分佈</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-4 bg-blue-50 rounded-xl">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-2">水深分佈</h3>
+                    <ul class="list-disc list-inside text-base space-y-2">
+                        <li>混合層（表層水）的濃度通常較高（平均 18.1 mg m⁻³）。</li>
+                        <li>中層水域的濃度為 10.9 mg m⁻³。</li>
+                        <li>底部水域的濃度最低，約為 5.5 mg m⁻³。</li>
+                    </ul>
+                </div>
+                <div class="p-4 bg-blue-50 rounded-xl">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-2">地理分佈</h3>
+                    <ul class="list-disc list-inside text-base space-y-2">
+                        <li>混合層中濃度最高的地方靠近歐洲大陸。</li>
+                        <li>亞熱帶環流區中層水域的濃度比環流區外開放北大西洋地區高出 1.8 倍。</li>
+                        <li>沿海地區的濃度（25.0 ± 4.2 mg m⁻³）高於開放海洋地區。</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="text-lg leading-relaxed mt-4">
+                值得注意的是，PET 的濃度在整個水柱中相對較高，這表明 PET 奈米塑膠具有更強的垂直傳輸能力。
+            </p>
+        </section>
+
+        <section class="mb-10 card p-8">
+            <h2 class="text-3xl font-bold section-title mb-4">奈米塑膠的來源</h2>
+            <p class="text-lg leading-relaxed">
+                奈米塑膠進入海洋有多種途徑，包括：
+            </p>
+            <ul class="list-disc list-inside text-lg leading-relaxed space-y-2 mt-3">
+                <li>較大塑膠在陽光作用下分解。</li>
+                <li>河流徑流的輸入。</li>
+                <li>大氣沉降（隨雨水降落或從空氣中直接沉降到水面）。</li>
+            </ul>
+        </section>
+
+        <section class="mb-10 card p-8">
+            <h2 class="text-3xl font-bold section-title mb-4">對生態系統和人類的影響</h2>
+            <p class="text-lg leading-relaxed">
+                奈米塑膠可以深入滲透到生態系統中，從細菌和其他微生物到魚類和頂級掠食者（如人類）。這項發現凸顯了奈米塑膠研究的重要性，以及它們對生態系統和人類健康的潛在影響。這項研究也有助於解決長期存在的「消失的塑膠」悖論，即先前估計的海洋塑膠總量遠低於實際生產量。
+            </p>
+        </section>
+
+        <section class="mb-10 card p-8 bg-blue-50 border border-blue-200">
+            <h2 class="text-3xl font-bold section-title mb-4">奈米塑膠對人類與海洋生物的影響</h2>
+            <p class="text-lg leading-relaxed mb-4">
+                奈米塑膠由於其極小的尺寸，具有獨特的行為和潛在危害，使其能夠穿透生物屏障並在生物體內累積。
+            </p>
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">對海洋生物的影響：</h3>
+            <ul class="list-disc list-inside text-lg leading-relaxed space-y-3 mb-4">
+                <li>
+                    <span class="font-semibold">生物累積與食物鏈傳遞：</span> 奈米塑膠可以被浮游生物、甲殼類動物和小型魚類攝入。這些被污染的生物隨後被食物鏈中較大的捕食者食用，導致奈米塑膠在食物鏈中累積和傳遞，最終影響到頂級捕食者。
+                </li>
+                <li>
+                    <span class="font-semibold">細胞與組織損傷：</span> 由於奈米塑膠的尺寸極小，它們可以穿透細胞膜，進入細胞內部，可能導致細胞損傷、炎症反應和氧化應激。
+                </li>
+                <li>
+                    <span class="font-semibold">生長與繁殖影響：</span> 研究表明，奈米塑膠暴露可能影響海洋生物的生長速率、繁殖能力和行為模式，進而對種群動態和生態系統健康產生長期影響。
+                </li>
+                <li>
+                    <span class="font-semibold">毒性作用：</span> 奈米塑膠表面可以吸附環境中的污染物（如重金屬和持久性有機污染物），形成「塑膠冠」，將這些有毒物質攜帶進入生物體內，加劇其毒性。
+                </li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">對人類健康的潛在影響：</h3>
+            <ul class="list-disc list-inside text-lg leading-relaxed space-y-3">
+                <li>
+                    <span class="font-semibold">食物攝入：</span> 奈米塑膠通過食物鏈進入海產品，當人類食用這些海產品時，奈米塑膠也可能被攝入體內。
+                </li>
+                <li>
+                    <span class="font-semibold">空氣吸入與飲用水：</span> 奈米塑膠顆粒也可以通過空氣傳播，並存在於飲用水中，增加人類暴露的途徑。
+                </li>
+                <li>
+                    <span class="font-semibold">潛在的健康風險：</span> 儘管對人類健康的具體影響仍在研究中，但奈米塑膠進入人體後，可能引發炎症、氧化應激，甚至影響免疫系統和內分泌系統。由於其尺寸小，奈米塑膠可能比微塑膠更容易穿透人體組織和器官，包括血腦屏障。
+                </li>
+                <li>
+                    <span class="font-semibold">泌尿系統影響：</span> 奈米塑膠可能經由消化道或呼吸道進入血液循環，進而影響泌尿系統。初步研究顯示，奈米塑膠可能在腎臟中累積，潛在導致腎臟組織損傷或功能異常。其對泌尿系統的長期影響和具體機制仍需進一步研究。
+                </li>
+            </ul>
+            <p class="text-lg leading-relaxed mt-4">
+                這些發現強調了奈米塑膠問題的嚴重性，並呼籲全球採取更緊急的行動，以減少塑膠污染，保護海洋生態系統和人類健康。
+            </p>
+        </section>
+
+        <!-- 全球海洋垃圾帶章節 -->
+        <section class="mb-10 card p-8 bg-purple-50 border border-purple-200"> <!-- 將背景色改為淡紫色 -->
+            <h2 class="text-3xl font-bold section-title mb-4">全球海洋垃圾帶</h2>
+            <p class="text-lg leading-relaxed mb-4">
+                全球海洋中已形成了至少五個大型的「垃圾海」或「垃圾漩渦」，其中最著名的是「太平洋垃圾帶」。 這些垃圾帶是洋流匯集的地方，大量塑膠和其他垃圾在此聚集，對海洋生態和航運安全構成威脅。
+            </p>
+
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">主要垃圾帶的形成：</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                垃圾帶主要形成於五大副熱帶環流區，這些區域的洋流匯集，使得垃圾從世界各地被帶到這裡。
+            </p>
+
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">太平洋垃圾帶：</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                位於太平洋，是目前已知最大的垃圾帶，面積約為<span class="highlight-text">160 萬平方公里</span>，相當於 44 個台灣的大小，延伸於加州外海和夏威夷之間。
+            </p>
+            <div class="text-center mb-6">
+                <a href="https://www.plasticfreeseas.org/zh-hant/%E5%A4%AA%E5%B9%B3%E6%B4%8B%E5%9E%83%E5%9C%BE%E5%B8%B6/" target="_blank" class="action-button">
+                    了解更多太平洋垃圾帶資訊
+                </a>
+            </div>
+
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">其他垃圾帶：</h3>
+            <ul class="list-disc list-inside text-lg leading-relaxed space-y-2 mb-4">
+                <li>北大西洋垃圾帶</li>
+                <li>南大西洋垃圾帶</li>
+                <li>南太平洋垃圾帶</li>
+                <li>印度洋垃圾帶</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">垃圾組成：</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                這些垃圾帶中，塑膠垃圾佔了絕大多數，包括寶特瓶、塑膠袋、漁網等，還有大量的塑膠微粒。
+            </p>
+            <div class="image-toggle-container">
+                <div id="garbage-composition-toggle" class="image-toggle-button">
+                    點擊這裡查看垃圾組成示意圖
+                </div>
+                <div id="garbage-composition-image-container" class="mt-4 p-4 bg-gray-50 rounded-xl border border-gray-300 hidden">
+                    <img src="https://i.postimg.cc/PqZjB8qw/Collage-2025-08-07-00-58-58.jpg" alt="全球海洋垃圾帶組成示意圖" class="w-full h-auto rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cbd5e1/475569?text=圖片載入失敗';">
+                    <p class="text-center text-gray-600 text-sm mt-2">
+                        ：全球海洋塑膠污染的綜合視覺。
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">危害：</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                海洋垃圾不僅影響海洋生物的生存，還會進入食物鏈，最終影響人類健康。
+            </p>
+
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">治理：</h3>
+            <p class="text-lg leading-relaxed">
+                目前各國政府對垃圾帶的治理面臨許多挑戰，打撈垃圾的同時也可能傷害海洋生物，因此源頭減量和減少塑膠使用是更重要的解決方案。
+            </p>
+            <div class="image-toggle-container">
+                <div id="governance-image-toggle" class="image-toggle-button">
+                    點擊這裡查看海洋垃圾治理示意圖
+                </div>
+                <div id="governance-image-container" class="mt-4 p-4 bg-gray-50 rounded-xl border border-gray-300 hidden">
+                    <img src="https://i.postimg.cc/ryhwGxRV/50561796456-c1c4074730-b.jpg" alt="海洋垃圾治理示意圖" class="w-full h-auto rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cbd5e1/475569?text=圖片載入失敗';">
+                    <p class="text-center text-gray-600 text-sm mt-2">
+                        ：展示海洋垃圾治理的相關行動。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-10 card p-8">
+            <h2 class="text-3xl font-bold section-title mb-4">參考文獻</h2>
+            <ul class="list-disc list-inside text-lg leading-relaxed space-y-2">
+                <li>
+                    ten Hietbrink, S., Materić, D., Holzinger, R., Groeskamp, S., & Niemann, H. (2025).
+                    <span class="font-semibold italic">Nanoplastic concentrations across the North Atlantic.</span>
+                    <span class="italic text-red-500">Nature</span>, 643, 412–416.
+                    DOI: <a href="https://doi.org/10.1038/s41586-025-09218-1" target="_blank" class="text-blue-600 hover:underline">10.1038/s41586-025-09218-1</a>
+                </li>
+            </ul>
+        </section>
+
+        <footer class="text-center text-gray-500 text-sm mt-10">
+            <p>
+                更多資訊請參閱上方「參考文獻」章節。
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 互動式元素的 JavaScript
+        // 點擊顯示/隱藏常見塑膠用途
+        document.getElementById('plastic-uses-toggle').addEventListener('click', function() {
+            const plasticUsesInfo = document.getElementById('plastic-uses-info');
+            if (plasticUsesInfo.classList.contains('hidden')) {
+                plasticUsesInfo.classList.remove('hidden');
+                this.innerHTML = '點擊這裡隱藏常見<br>塑膠的用途！';
+            } else {
+                plasticUsesInfo.classList.add('hidden');
+                this.innerHTML = '點擊這裡顯示常見<br>塑膠的用途！';
+            }
+        });
+
+        // 點擊顯示/隱藏垃圾組成示意圖
+        document.getElementById('garbage-composition-toggle').addEventListener('click', function() {
+            const imageContainer = document.getElementById('garbage-composition-image-container');
+            if (imageContainer.classList.contains('hidden')) {
+                imageContainer.classList.remove('hidden');
+                this.textContent = '點擊這裡隱藏垃圾組成示意圖';
+            } else {
+                imageContainer.classList.add('hidden');
+                this.textContent = '點擊這裡查看垃圾組成示意圖';
+            }
+        });
+
+        // 點擊顯示/隱藏海洋垃圾治理示意圖
+        document.getElementById('governance-image-toggle').addEventListener('click', function() {
+            const imageContainer = document.getElementById('governance-image-container');
+            if (imageContainer.classList.contains('hidden')) {
+                imageContainer.classList.remove('hidden');
+                this.textContent = '點擊這裡隱藏海洋垃圾治理示意圖';
+            } else {
+                imageContainer.classList.add('hidden');
+                this.textContent = '點擊這裡查看海洋垃圾治理示意圖';
+            }
+        });
+    </script>
+</body>
+</html>
+
